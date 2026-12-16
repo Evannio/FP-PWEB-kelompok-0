@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ if .IsEdit }}Edit Buku{{ else }}Tambah Buku{{ end }} - Sistem Perpustakaan</title>
+</head>
+<body>
+  {{ template "navbar" . }}
+
+  <h2>{{ if .IsEdit }}Edit Data Buku{{ else }}Tambah Buku Baru{{ end }}</h2>
+
+  {{ if .Success }}
+    <p style="color:green;">{{ .Success }}</p>
+  {{ end }}
+  {{ if .Error }}
+    <p style="color:red;">{{ .Error }}</p>
+  {{ end }}
+
+  <form method="POST" {{ if .IsEdit }}action="/books/update"{{ else }}action="/books/create"{{ end }}>
+    <input type="hidden" name="csrf_token" value="{{ .Session.CSRFToken }}">
+    {{ if .IsEdit }}
+      <input type="hidden" name="id" value="{{ .Book.ID }}">
+    {{ end }}
+
+    <div>
+      <label for="isbn">ISBN</label><br>
+      <input type="text" id="isbn" name="isbn" value="{{ .Book.ISBN }}" placeholder="Contoh: 9780134190440">
+      <button type="submit" formaction="/books/lookup-isbn" formnovalidate>Ambil Info dari Open Library</button>
+    </div>
+    <br>
+
+    <div>
+      <label for="title">Judul Buku</label><br>
+      <input type="text" id="title" name="title" value="{{ .Book.Title }}" required style="width:360px;">
+    </div>
+    <br>
+
+    <div>
+      <label for="author">Penulis</label><br>
+      <input type="text" id="author" name="author" value="{{ .Book.Author }}" required style="width:360px;">
+    </div>
+    <br>
+
+    <div>
+      <label for="category_id">Kategori</label><br>
+      <select id="category_id" name="category_id" required>
+        <option value="">-- Pilih Kategori --</option>
+        {{ range .Categories }}
+          <option value="{{ .ID }}" {{ if eq .ID $.Book.CategoryID }}selected{{ end }}>{{ .Name }} ({{ .RackCode }})</option>
+        {{ end }}
+      </select>
+    </div>
+    <br>
+
+    <div>
+      <label for="publication_year">Tahun Terbit</label><br>
+      <input type="number" id="publication_year" name="publication_year" value="{{ .Book.PublicationYear }}" required>
+    </div>
+    <br>
+
+    <div>
+      <label for="stock">Stok</label><br>
+      <input type="number" id="stock" name="stock" value="{{ .Book.Stock }}" min="0" required>
+    </div>
+    <br>
+
+    <div>
+      <label for="cover_url">URL Sampul (opsional)</label><br>
+      <input type="text" id="cover_url" name="cover_url" value="{{ .Book.CoverURL }}" style="width:360px;">
+    </div>
+    <br>
+
+    <div>
+      <label for="synopsis">Sinopsis / Catatan Info Buku</label><br>
+      <textarea id="synopsis" name="synopsis" rows="4" cols="50">{{ .Book.Synopsis }}</textarea>
+    </div>
+    <br>
+
+    <button type="submit">Simpan Buku</button>
+    <a href="/books">Batal</a>
+  </form>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kategori &amp; Rak - Sistem Perpustakaan</title>
+</head>
+<body>
+  {{ template "navbar" . }}
+
+  <h2>Manajemen Kategori &amp; Kode Rak</h2>
+
+  {{ if .Success }}
+    <p style="color:green;">{{ .Success }}</p>
+  {{ end }}
+  {{ if .Error }}
+    <p style="color:red;">{{ .Error }}</p>
+  {{ end }}
+
+  {{ if eq .Session.Role "admin" }}
+    <h3>Tambah Kategori Baru</h3>
+    <form method="POST" action="/categories" style="margin-bottom:20px;">
+      <input type="hidden" name="csrf_token" value="{{ .Session.CSRFToken }}">
+      <input type="hidden" name="action" value="create">
+      <input type="text" name="name" placeholder="Nama kategori" required>
+      <input type="text" name="rack_code" placeholder="Kode rak (mis. R-04)" value="A-01" required>
+      <button type="submit">Tambah</button>
+    </form>
+  {{ end }}
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nama Kategori</th>
+        <th>Kode Rak</th>
+        {{ if eq .Session.Role "admin" }}
+          <th>Aksi</th>
+        {{ end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Categories }}
+      <tr>
+        <td>{{ .ID }}</td>
+        {{ if eq $.Session.Role "admin" }}
+          <td colspan="3">
+            <form method="POST" action="/categories" style="display:inline;">
+              <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
+              <input type="hidden" name="action" value="update">
+              <input type="hidden" name="id" value="{{ .ID }}">
+              <input type="text" name="name" value="{{ .Name }}" required>
+              <input type="text" name="rack_code" value="{{ .RackCode }}" required style="width:90px;">
+              <button type="submit">Simpan</button>
+            </form>
+            <form method="POST" action="/categories" style="display:inline; margin-left:8px;">
+              <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="id" value="{{ .ID }}">
+              <button type="submit" onclick="return confirm('Hapus kategori ini?')">Hapus</button>
+            </form>
+          </td>
+        {{ else }}
+          <td>{{ .Name }}</td>
+          <td>{{ .RackCode }}</td>
+        {{ end }}
+      </tr>
+      {{ else }}
+      <tr>
+        <td colspan="4">Belum ada kategori.</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</body>
+</html>

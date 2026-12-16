@@ -1,0 +1,29 @@
+# Binaries and build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+
+# Local environment & secrets
+.env
+.env.local
+
+# Session cookies & API testing artifacts
+cookies.txt
+staff.txt
+admin.txt
+member.txt
+nonmember.txt
+big.json
+*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
