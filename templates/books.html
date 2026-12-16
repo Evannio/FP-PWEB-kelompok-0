@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Katalog Buku - Sistem Perpustakaan</title>
+</head>
+<body>
+  {{ template "navbar" . }}
+
+  <h2>Katalog &amp; Informasi Buku</h2>
+
+  {{ if .Success }}
+    <p style="color:green;">{{ .Success }}</p>
+  {{ end }}
+  {{ if .Error }}
+    <p style="color:red;">{{ .Error }}</p>
+  {{ end }}
+
+  <form method="GET" action="/books" style="margin-bottom:16px;">
+    <input type="text" name="q" value="{{ .Query }}" placeholder="Cari judul, penulis, ISBN, kategori...">
+    <select name="category_id">
+      <option value="0">Semua Kategori</option>
+      {{ range .Categories }}
+        <option value="{{ .ID }}" {{ if eq .ID $.CategoryID }}selected{{ end }}>{{ .Name }} ({{ .RackCode }})</option>
+      {{ end }}
+    </select>
+    <button type="submit">Filter</button>
+    <a href="/books">Reset</a>
+  </form>
+
+  {{ if eq .Session.Role "non_member" }}
+    <p><em>Catatan peran Non-Member: informasi buku tersedia untuk dibaca di perpustakaan (tidak berlaku peminjaman dibawa pulang).</em></p>
+  {{ end }}
+
+  <table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead>
+      <tr>
+        <th>ISBN</th>
+        <th>Judul &amp; Sinopsis</th>
+        <th>Penulis</th>
+        <th>Tahun</th>
+        <th>Kategori &amp; Rak</th>
+        <th>Stok</th>
+        {{ if eq .Session.Role "admin" }}
+          <th>Aksi</th>
+        {{ end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Books }}
+      <tr>
+        <td><code>{{ .ISBN }}</code></td>
+        <td>
+          <strong>{{ .Title }}</strong>
+          {{ if .CoverURL }}
+            <br><img src="{{ .CoverURL }}" alt="Sampul {{ .Title }}" style="max-height:70px; margin-top:4px;">
+          {{ end }}
+          {{ if .Synopsis }}
+            <p style="margin:4px 0 0 0; font-size:0.9em;">{{ .Synopsis }}</p>
+          {{ end }}
+        </td>
+        <td>{{ .Author }}</td>
+        <td>{{ .PublicationYear }}</td>
+        <td>{{ .CategoryName }} <br><small>Rak: {{ .RackCode }}</small></td>
+        <td>{{ .Stock }}</td>
+        {{ if eq $.Session.Role "admin" }}
+          <td>
+            <a href="/books/edit?id={{ .ID }}">Edit</a>
+            <form method="POST" action="/books/delete" style="display:inline; margin-left:6px;">
+              <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
+              <input type="hidden" name="id" value="{{ .ID }}">
+              <button type="submit" onclick="return confirm('Hapus buku ini?')">Hapus</button>
+            </form>
+          </td>
+        {{ end }}
+      </tr>
+      {{ else }}
+      <tr>
+        <td colspan="7">Belum ada data buku yang sesuai.</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</body>
+</html>

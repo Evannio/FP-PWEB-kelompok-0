@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kelola User - Sistem Perpustakaan</title>
+</head>
+<body>
+  {{ template "navbar" . }}
+
+  <h2>Manajemen Pengguna &amp; Role</h2>
+
+  {{ if .Success }}
+    <p style="color:green;">{{ .Success }}</p>
+  {{ end }}
+  {{ if .Error }}
+    <p style="color:red;">{{ .Error }}</p>
+  {{ end }}
+
+  <h3>Buat Akun Baru</h3>
+  <form method="POST" action="/users" style="margin-bottom:24px;">
+    <input type="hidden" name="csrf_token" value="{{ .Session.CSRFToken }}">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password (min 6)" required>
+    <select name="role" required>
+      <option value="member">member</option>
+      <option value="non_member">non_member</option>
+      <option value="admin">admin</option>
+    </select>
+    <button type="submit">Buat User</button>
+  </form>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Dibuat Pada</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Users }}
+      <tr>
+        <td>{{ .ID }}</td>
+        <td>{{ .Username }}</td>
+        <td><code>{{ .Role }}</code></td>
+        <td>{{ .CreatedAt }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</body>
+</html>
