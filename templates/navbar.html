@@ -2,6 +2,7 @@
 <nav style="display:flex; gap:14px; align-items:center; padding:10px 16px; border-bottom:1px solid #ccc; margin-bottom:20px; flex-wrap:wrap;">
   <strong>Katalog Perpustakaan</strong>
   <a href="/books">Katalog Buku</a>
+  <a href="/loans">Peminjaman</a>
   {{ if eq .Session.Role "admin" }}
     <a href="/books/new">Tambah Buku</a>
     <a href="/categories">Kategori &amp; Rak</a>

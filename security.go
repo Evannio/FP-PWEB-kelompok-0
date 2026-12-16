@@ -93,6 +93,8 @@ func (rl *rateLimiter) reset(ip string) {
 
 var loginLimiter = newRateLimiter(5, time.Minute)
 
+var loanMutationLimiter = newRateLimiter(20, time.Minute)
+
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")

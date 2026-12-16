@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirkulasi Peminjaman - Sistem Perpustakaan</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #202124; }
+    h2, h3 { margin-bottom: 10px; }
+    .panel { border: 1px solid #d6d6d6; border-radius: 8px; padding: 16px; margin: 18px 0; }
+    .message { padding: 10px 12px; border-radius: 6px; margin: 12px 0; }
+    .success { background: #e8f5e9; color: #176b2c; }
+    .error { background: #ffebee; color: #a11b1b; }
+    label { display: block; margin: 10px 0 5px; }
+    select, button { padding: 8px 10px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 9px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; }
+    .muted { color: #666; font-size: .9em; }
+    .active { color: #8a5700; font-weight: bold; }
+    .returned { color: #176b2c; font-weight: bold; }
+    .cancelled { color: #777; font-weight: bold; }
+    .inline-form { margin: 0; }
+  </style>
+</head>
+<body>
+  {{ template "navbar" . }}
+
+  <h2>Sirkulasi Peminjaman &amp; Baca di Tempat</h2>
+  <p class="muted">
+    Take-home hanya untuk Member/Admin. Non-member hanya dapat mencatat baca di tempat.
+    Durasi take-home saat ini: {{ .Period }}; tanggal yang jatuh pada hari libur nasional digeser ke hari berikutnya.
+  </p>
+
+  {{ if .Success }}<div class="message success">{{ .Success }}</div>{{ end }}
+  {{ if .Error }}<div class="message error">{{ .Error }}</div>{{ end }}
+
+  <section class="panel">
+    <h3>Buat transaksi baru</h3>
+    {{ if .Books }}
+      <form method="POST" action="/loans/create">
+        <input type="hidden" name="csrf_token" value="{{ .Session.CSRFToken }}">
+        <label for="book_id">Pilih buku</label>
+        <select id="book_id" name="book_id" required>
+          <option value="">-- Pilih buku --</option>
+          {{ range .Books }}
+            <option value="{{ .ID }}">{{ .Title }} — {{ .Author }} (stok: {{ .Stock }})</option>
+          {{ end }}
+        </select>
+
+        <label for="loan_type">Jenis transaksi</label>
+        <select id="loan_type" name="loan_type" required>
+          {{ if ne .Session.Role "non_member" }}
+            <option value="take_home">Take-home (dibawa pulang)</option>
+          {{ end }}
+          <option value="on_site">On-site (baca di tempat)</option>
+        </select>
+        <p><button type="submit">Buat Transaksi</button></p>
+      </form>
+    {{ else }}
+      <p>Belum ada buku yang memiliki stok tersedia. Tambahkan buku atau periksa stok katalog.</p>
+    {{ end }}
+  </section>
+
+  <section class="panel">
+    <h3>Riwayat transaksi</h3>
+    <form method="GET" action="/loans">
+      <label for="filter">Filter status</label>
+      <select id="filter" name="filter">
+        <option value="">Semua status</option>
+        <option value="active">Aktif</option>
+        <option value="returned">Dikembalikan / selesai</option>
+        <option value="cancelled">Dibatalkan</option>
+      </select>
+      <button type="submit">Terapkan</button>
+      <a href="/loans">Reset</a>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          {{ if eq .Session.Role "admin" }}<th>Peminjam</th>{{ end }}
+          <th>Buku</th><th>Jenis</th><th>Dipinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range .Loans }}
+        <tr>
+          <td>{{ .ID }}</td>
+          {{ if eq $.Session.Role "admin" }}<td>{{ .Username }} <small>({{ .Role }})</small></td>{{ end }}
+          <td><strong>{{ .BookTitle }}</strong><br><small>ISBN: {{ if .ISBN }}{{ .ISBN }}{{ else }}-{{ end }}</small></td>
+          <td>{{ if eq .LoanType "take_home" }}Take-home{{ else }}On-site{{ end }}</td>
+          <td>{{ .BorrowedAt }}</td>
+          <td>{{ if .DueDate }}{{ .DueDate }}{{ else }}-{{ end }}</td>
+          <td>
+            {{ if eq .Status "active" }}<span class="active">Aktif</span>
+            {{ else if eq .Status "returned" }}<span class="returned">Selesai</span>
+            {{ else }}<span class="cancelled">Dibatalkan</span>{{ end }}
+            {{ if .ReturnedAt }}<br><small>{{ .ReturnedAt }}</small>{{ end }}
+            {{ if .CancelledAt }}<br><small>{{ .CancelledAt }}</small>{{ end }}
+          </td>
+          <td>
+            {{ if eq .Status "active" }}
+              <form class="inline-form" method="POST" action="/loans/return">
+                <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
+                <input type="hidden" name="loan_id" value="{{ .ID }}">
+                <button type="submit" onclick="return confirm('Tandai buku telah dikembalikan / sesi baca selesai?')">Selesaikan</button>
+              </form>
+              <form class="inline-form" method="POST" action="/loans/cancel" style="margin-top:5px;">
+                <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
+                <input type="hidden" name="loan_id" value="{{ .ID }}">
+                <button type="submit" onclick="return confirm('Batalkan transaksi dan kembalikan stok buku?')">Batalkan</button>
+              </form>
+            {{ else }}-{{ end }}
+          </td>
+        </tr>
+        {{ else }}
+        <tr><td colspan="8">Belum ada transaksi pada filter ini.</td></tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>
