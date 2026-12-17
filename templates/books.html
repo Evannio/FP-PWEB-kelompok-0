@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Katalog Buku - Sistem Perpustakaan</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   {{ template "navbar" . }}
@@ -10,13 +12,13 @@
   <h2>Katalog &amp; Informasi Buku</h2>
 
   {{ if .Success }}
-    <p style="color:green;">{{ .Success }}</p>
+    <p class="success">{{ .Success }}</p>
   {{ end }}
   {{ if .Error }}
-    <p style="color:red;">{{ .Error }}</p>
+    <p class="error">{{ .Error }}</p>
   {{ end }}
 
-  <form method="GET" action="/books" style="margin-bottom:16px;">
+  <form method="GET" action="/books" class="card">
     <input type="text" name="q" value="{{ .Query }}" placeholder="Cari judul, penulis, ISBN, kategori...">
     <select name="category_id">
       <option value="0">Semua Kategori</option>
@@ -32,7 +34,7 @@
     <p><em>Catatan peran Non-Member: informasi buku tersedia untuk dibaca di perpustakaan (tidak berlaku peminjaman dibawa pulang).</em></p>
   {{ end }}
 
-  <table border="1" cellpadding="8" cellspacing="0" width="100%">
+  <table>
     <thead>
       <tr>
         <th>ISBN</th>
@@ -53,10 +55,10 @@
         <td>
           <strong>{{ .Title }}</strong>
           {{ if .CoverURL }}
-            <br><img src="{{ .CoverURL }}" alt="Sampul {{ .Title }}" style="max-height:70px; margin-top:4px;">
+            <br><img src="{{ .CoverURL }}" alt="Sampul {{ .Title }}" class="cover">
           {{ end }}
           {{ if .Synopsis }}
-            <p style="margin:4px 0 0 0; font-size:0.9em;">{{ .Synopsis }}</p>
+            <p>{{ .Synopsis }}</p>
           {{ end }}
         </td>
         <td>{{ .Author }}</td>
@@ -66,10 +68,10 @@
         {{ if eq $.Session.Role "admin" }}
           <td>
             <a href="/books/edit?id={{ .ID }}">Edit</a>
-            <form method="POST" action="/books/delete" style="display:inline; margin-left:6px;">
+            <form method="POST" action="/books/delete">
               <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
               <input type="hidden" name="id" value="{{ .ID }}">
-              <button type="submit" onclick="return confirm('Hapus buku ini?')">Hapus</button>
+              <button type="submit" class="danger" onclick="return confirm('Hapus buku ini?')">Hapus</button>
             </form>
           </td>
         {{ end }}

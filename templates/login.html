@@ -2,19 +2,21 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Login - Sistem Perpustakaan</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body class="login">
   <h2>Login Sistem Perpustakaan</h2>
 
   {{ if .Message }}
-    <p style="color:green;">{{ .Message }}</p>
+    <p class="success">{{ .Message }}</p>
   {{ end }}
   {{ if .Error }}
-    <p style="color:red;">{{ .Error }}</p>
+    <p class="error">{{ .Error }}</p>
   {{ end }}
 
-  <form method="POST" action="/login">
+  <form class="card" method="POST" action="/login">
     <div>
       <label for="username">Username</label><br>
       <input type="text" id="username" name="username" required>

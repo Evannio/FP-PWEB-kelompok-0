@@ -1,5 +1,5 @@
 {{ define "navbar" }}
-<nav style="display:flex; gap:14px; align-items:center; padding:10px 16px; border-bottom:1px solid #ccc; margin-bottom:20px; flex-wrap:wrap;">
+<nav>
   <strong>Katalog Perpustakaan</strong>
   <a href="/books">Katalog Buku</a>
   <a href="/loans">Peminjaman</a>
@@ -8,10 +8,10 @@
     <a href="/categories">Kategori &amp; Rak</a>
     <a href="/users">Kelola User</a>
   {{ end }}
-  <span style="margin-left:auto;">
+  <span class="user">
     Login sebagai <strong>{{ .Session.Username }}</strong> (<code>{{ .Session.Role }}</code>)
   </span>
-  <form method="POST" action="/logout" style="display:inline; margin:0;">
+  <form method="POST" action="/logout">
     <input type="hidden" name="csrf_token" value="{{ .Session.CSRFToken }}">
     <button type="submit">Logout</button>
   </form>

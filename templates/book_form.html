@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsEdit }}Edit Buku{{ else }}Tambah Buku{{ end }} - Sistem Perpustakaan</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   {{ template "navbar" . }}
@@ -10,13 +12,13 @@
   <h2>{{ if .IsEdit }}Edit Data Buku{{ else }}Tambah Buku Baru{{ end }}</h2>
 
   {{ if .Success }}
-    <p style="color:green;">{{ .Success }}</p>
+    <p class="success">{{ .Success }}</p>
   {{ end }}
   {{ if .Error }}
-    <p style="color:red;">{{ .Error }}</p>
+    <p class="error">{{ .Error }}</p>
   {{ end }}
 
-  <form method="POST" {{ if .IsEdit }}action="/books/update"{{ else }}action="/books/create"{{ end }}>
+  <form class="card" method="POST" {{ if .IsEdit }}action="/books/update"{{ else }}action="/books/create"{{ end }}>
     <input type="hidden" name="csrf_token" value="{{ .Session.CSRFToken }}">
     {{ if .IsEdit }}
       <input type="hidden" name="id" value="{{ .Book.ID }}">
@@ -31,13 +33,13 @@
 
     <div>
       <label for="title">Judul Buku</label><br>
-      <input type="text" id="title" name="title" value="{{ .Book.Title }}" required style="width:360px;">
+      <input type="text" id="title" name="title" value="{{ .Book.Title }}" required class="wide">
     </div>
     <br>
 
     <div>
       <label for="author">Penulis</label><br>
-      <input type="text" id="author" name="author" value="{{ .Book.Author }}" required style="width:360px;">
+      <input type="text" id="author" name="author" value="{{ .Book.Author }}" required class="wide">
     </div>
     <br>
 
@@ -66,7 +68,7 @@
 
     <div>
       <label for="cover_url">URL Sampul (opsional)</label><br>
-      <input type="text" id="cover_url" name="cover_url" value="{{ .Book.CoverURL }}" style="width:360px;">
+      <input type="text" id="cover_url" name="cover_url" value="{{ .Book.CoverURL }}" class="wide">
     </div>
     <br>
 

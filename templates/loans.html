@@ -4,24 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sirkulasi Peminjaman - Sistem Perpustakaan</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 24px; color: #202124; }
-    h2, h3 { margin-bottom: 10px; }
-    .panel { border: 1px solid #d6d6d6; border-radius: 8px; padding: 16px; margin: 18px 0; }
-    .message { padding: 10px 12px; border-radius: 6px; margin: 12px 0; }
-    .success { background: #e8f5e9; color: #176b2c; }
-    .error { background: #ffebee; color: #a11b1b; }
-    label { display: block; margin: 10px 0 5px; }
-    select, button { padding: 8px 10px; }
-    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
-    th, td { border: 1px solid #ccc; padding: 9px; text-align: left; vertical-align: top; }
-    th { background: #f3f4f6; }
-    .muted { color: #666; font-size: .9em; }
-    .active { color: #8a5700; font-weight: bold; }
-    .returned { color: #176b2c; font-weight: bold; }
-    .cancelled { color: #777; font-weight: bold; }
-    .inline-form { margin: 0; }
-  </style>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   {{ template "navbar" . }}
@@ -32,10 +15,10 @@
     Durasi take-home saat ini: {{ .Period }}; tanggal yang jatuh pada hari libur nasional digeser ke hari berikutnya.
   </p>
 
-  {{ if .Success }}<div class="message success">{{ .Success }}</div>{{ end }}
-  {{ if .Error }}<div class="message error">{{ .Error }}</div>{{ end }}
+  {{ if .Success }}<div class="success">{{ .Success }}</div>{{ end }}
+  {{ if .Error }}<div class="error">{{ .Error }}</div>{{ end }}
 
-  <section class="panel">
+  <section class="card">
     <h3>Buat transaksi baru</h3>
     {{ if .Books }}
       <form method="POST" action="/loans/create">
@@ -62,7 +45,7 @@
     {{ end }}
   </section>
 
-  <section class="panel">
+  <section class="card">
     <h3>Riwayat transaksi</h3>
     <form method="GET" action="/loans">
       <label for="filter">Filter status</label>
@@ -102,15 +85,15 @@
           </td>
           <td>
             {{ if eq .Status "active" }}
-              <form class="inline-form" method="POST" action="/loans/return">
+              <form method="POST" action="/loans/return">
                 <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
                 <input type="hidden" name="loan_id" value="{{ .ID }}">
                 <button type="submit" onclick="return confirm('Tandai buku telah dikembalikan / sesi baca selesai?')">Selesaikan</button>
               </form>
-              <form class="inline-form" method="POST" action="/loans/cancel" style="margin-top:5px;">
+              <form method="POST" action="/loans/cancel">
                 <input type="hidden" name="csrf_token" value="{{ $.Session.CSRFToken }}">
                 <input type="hidden" name="loan_id" value="{{ .ID }}">
-                <button type="submit" onclick="return confirm('Batalkan transaksi dan kembalikan stok buku?')">Batalkan</button>
+                <button type="submit" class="danger" onclick="return confirm('Batalkan transaksi dan kembalikan stok buku?')">Batalkan</button>
               </form>
             {{ else }}-{{ end }}
           </td>
