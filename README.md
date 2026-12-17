@@ -17,3 +17,33 @@ Pengguna *Member* dapat meminjam buku untuk dibawa pulang (take-home loan), seda
 | *Pengembalian & Riwayat Sirkulasi* | Memperbarui status pengembalian buku dan mengembalikan stok yang tersedia | Ya | Terbatas (milik sendiri) | Terbatas (baca di tempat) |
 | *Penghitungan Jatuh Tempo* | Menyesuaikan tanggal jatuh tempo pengembalian dengan kalender hari libur eksternal | Ya | Ya | Tidak |
 | *REST JSON API & Keamanan* | Akses endpoint JSON terproteksi autentikasi, otorisasi peran, CSRF, validasi, dan hardening | Ya | Terbatas sesuai peran | Terbatas sesuai peran |
+
+
+
+## Cara Menjalankan Program & Web
+
+1. **Jalankan MySQL & import database ke XAMPP**
+   * Nyalakan layanan **MySQL** di XAMPP.
+   * Buka **phpMyAdmin** (atau MySQL CLI), buat database `db_library` (jika belum ada), lalu *import* file `database/db_library.sql` ke database tersebut.
+
+2. **Sinkronisasi dependensi Go (`go mod tidy`)**
+   * Buka terminal di folder direktori proyek (`FP-PWEB-kelompok-0`) dan jalankan:
+     ```bash
+     go mod tidy
+     ```
+
+3. **Buat akun `admin` pertama kali**
+   * Jalankan perintah berikut di terminal:
+     ```bash
+     go run . --create-admin
+     ```
+   * Masukkan **username** dan **password** untuk akun `admin` saat diminta.
+
+4. **Jalankan aplikasi web**
+   * Jalankan server Go di terminal:
+     ```bash
+     go run .
+     ```
+
+5. **Buka di browser**
+   * Akses `http://localhost:8080` pada browser Anda, lalu *login* menggunakan akun `admin` yang baru dibuat.
