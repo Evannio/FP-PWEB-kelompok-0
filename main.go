@@ -26,6 +26,7 @@ func main() {
 
 	// Root & Auth routes
 	mux.HandleFunc("/", handleRoot)
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	mux.HandleFunc("/login", handleLogin)
 	mux.HandleFunc("/logout", handleLogout)
 
