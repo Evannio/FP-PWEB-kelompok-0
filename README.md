@@ -9,7 +9,7 @@ Pengguna *Member* dapat meminjam buku untuk dibawa pulang (take-home loan), seda
 | :--- | :--- | :---: | :---: | :---: |
 | *Login & Logout* | Masuk dan keluar dari sesi aplikasi dengan manajemen session yang aman | Ya | Ya | Ya |
 | *Manajemen Pengguna* | Menambah akun pengguna dan mengatur peran (admin, member, non_member) | Ya | Tidak | Tidak |
-| *Katalog & Detail Buku* | Melihat daftar buku, kategori, penulis, ISBN, sinopsis, dan stok tersedia | Ya | Ya | Ya |
+| *Katalog & Detail Buku* | Melihat daftar buku, kategori, penulis, ISBN, sinopsis, dan stok tersedia | Ya | Tidak | Tidak |
 | *CRUD Kategori & Buku* | Menambah, mengubah, dan menghapus data kategori serta informasi buku | Ya | Tidak | Tidak |
 | *Integrasi Metadata Buku* | Mengambil informasi/metadata buku tambahan dari API eksternal (Open Library) | Ya | Ya | Ya |
 | *Pinjam Dibawa Pulang (*Take-Home)** | Meminjam buku untuk dibawa pulang dengan batas waktu dan pengurangan stok | Ya | Ya | Tidak |
