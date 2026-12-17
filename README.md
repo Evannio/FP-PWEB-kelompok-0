@@ -19,6 +19,9 @@ Pengguna *Member* dapat meminjam buku untuk dibawa pulang (take-home loan), seda
 | *REST JSON API & Keamanan* | Akses endpoint JSON terproteksi autentikasi, otorisasi peran, CSRF, validasi, dan hardening | Ya | Terbatas sesuai peran | Terbatas sesuai peran |
 
 
+## Relasi Antarfile
+<img width="800" height="720" alt="relasi_file_go_perpustakaan" src="https://github.com/user-attachments/assets/cb907211-6bc2-4d1f-8d87-288bce61b0dc" />
+
 
 ## Cara Menjalankan Program & Web
 
